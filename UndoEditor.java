@@ -6,8 +6,8 @@ public class UndoEditor {
     private final Stack<String> undoStack;
 
     public UndoEditor() {
-        textStack = new Stack<>();
-        undoStack = new Stack<>();
+        textStack = new Stack<String>();
+        undoStack = new Stack<String>();
     }
 
     // Tambah satu perkataan ke dalam editor.
@@ -33,19 +33,26 @@ public class UndoEditor {
         }
 
         StringBuilder history = new StringBuilder();
-        for (String word : undoStack) {
+        for (int i = 0; i < undoStack.size(); i++) {
             if (history.length() > 0) {
                 history.append(' ');
             }
-            history.append(word);
+            history.append(undoStack.get(i));
         }
-        System.out.println(history);
+        System.out.println(history.toString());
     }
 
     // Paparkan ayat akhir berdasarkan perkataan yang masih berada dalam textStack.
     public void displayFinalSentence() {
         System.out.println("Final sentence:");
-        System.out.println(String.join(" ", textStack));
+        StringBuilder sentence = new StringBuilder();
+        for (int i = 0; i < textStack.size(); i++) {
+            if (sentence.length() > 0) {
+                sentence.append(' ');
+            }
+            sentence.append(textStack.get(i));
+        }
+        System.out.println(sentence.toString());
     }
 
     public static void main(String[] args) {
@@ -69,5 +76,6 @@ public class UndoEditor {
 
         editor.displayFinalSentence();
         editor.displayUndoHistory();
+        input.close();
     }
 }

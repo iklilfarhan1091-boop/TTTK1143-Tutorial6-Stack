@@ -7,8 +7,8 @@ public class InfixPostfixConverter {
 
     // Tukar ungkapan infix kepada postfix (Reverse Polish Notation).
     public static String convertToPostfix(String expression) {
-        List<String> output = new ArrayList<>();
-        Stack<String> operators = new Stack<>();
+        List<String> output = new ArrayList<String>();
+        Stack<String> operators = new Stack<String>();
         List<String> tokens = tokenize(expression);
 
         for (String token : tokens) {
@@ -47,12 +47,24 @@ public class InfixPostfixConverter {
         if (output.isEmpty()) {
             throw new IllegalArgumentException("Expression is empty.");
         }
-        return String.join(" ", output);
+        return joinTokens(output);
+    }
+
+    // Gabungkan token dengan satu ruang tanpa menggunakan String.join (Java 8).
+    private static String joinTokens(List<String> tokens) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < tokens.size(); i++) {
+            if (i > 0) {
+                result.append(' ');
+            }
+            result.append(tokens.get(i));
+        }
+        return result.toString();
     }
 
     // Pecahkan nombor, nama pemboleh ubah, operator dan kurungan.
     private static List<String> tokenize(String expression) {
-        List<String> tokens = new ArrayList<>();
+        List<String> tokens = new ArrayList<String>();
         int index = 0;
 
         while (index < expression.length()) {
@@ -114,5 +126,6 @@ public class InfixPostfixConverter {
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid expression: " + e.getMessage());
         }
+        input.close();
     }
 }

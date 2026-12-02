@@ -6,7 +6,7 @@ public class BalanceSymbolChecker {
 
     // Semak padanan (), [] dan {} mengikut susunan yang betul.
     public static boolean isBalanced(String expression) {
-        Stack<Character> symbols = new Stack<>();
+        Stack<Character> symbols = new Stack<Character>();
 
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i);
@@ -22,7 +22,6 @@ public class BalanceSymbolChecker {
                     return false;
                 }
             }
-            // Aksara lain seperti huruf, nombor dan operator diabaikan.
         }
         return symbols.isEmpty();
     }
@@ -40,10 +39,12 @@ public class BalanceSymbolChecker {
 
         if (!expression.trim().endsWith(";")) {
             System.out.println(END_ERROR);
+            input.close();
             return;
         }
 
         expression = expression.substring(0, expression.lastIndexOf(';'));
         System.out.println(isBalanced(expression) ? "Balance" : "Unbalance");
+        input.close();
     }
 }

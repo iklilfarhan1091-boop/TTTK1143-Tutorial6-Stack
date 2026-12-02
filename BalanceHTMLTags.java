@@ -8,7 +8,7 @@ public class BalanceHTMLTags {
 
     // Semak tag <p>, <b>, <i> dan <u> menggunakan stack.
     public static boolean areTagsBalanced(String html) {
-        Stack<String> tags = new Stack<>();
+        Stack<String> tags = new Stack<String>();
         Matcher matcher = TAG_PATTERN.matcher(html);
 
         while (matcher.find()) {
@@ -32,10 +32,7 @@ public class BalanceHTMLTags {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-
-        // Baca satu baris HTML seperti format input dalam tutorial.
         String html = input.nextLine();
-
         System.out.println(areTagsBalanced(html) ? "Balance" : "Not balance");
         input.close();
     }

@@ -6,11 +6,11 @@ public class PostfixMachine {
 
     // Kira ungkapan postfix menggunakan stack integer.
     public static int evaluatePostfix(String expression) {
-        Stack<Integer> values = new Stack<>();
+        Stack<Integer> values = new Stack<Integer>();
         String[] tokens = expression.trim().split("\\s+");
 
         for (String token : tokens) {
-            if (token.isEmpty() || token.equals(";")) {
+            if (token.length() == 0 || token.equals(";")) {
                 continue;
             }
 
@@ -25,24 +25,19 @@ public class PostfixMachine {
                 int operand1 = values.pop(); // Nilai kedua ialah operand kiri.
                 int result;
 
-                switch (token) {
-                    case "+":
-                        result = operand1 + operand2;
-                        break;
-                    case "-":
-                        result = operand1 - operand2;
-                        break;
-                    case "*":
-                        result = operand1 * operand2;
-                        break;
-                    case "/":
-                        if (operand2 == 0) {
-                            throw new ArithmeticException("Division by zero.");
-                        }
-                        result = operand1 / operand2;
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Invalid operator.");
+                if (token.equals("+")) {
+                    result = operand1 + operand2;
+                } else if (token.equals("-")) {
+                    result = operand1 - operand2;
+                } else if (token.equals("*")) {
+                    result = operand1 * operand2;
+                } else if (token.equals("/")) {
+                    if (operand2 == 0) {
+                        throw new ArithmeticException("Division by zero.");
+                    }
+                    result = operand1 / operand2;
+                } else {
+                    throw new IllegalArgumentException("Invalid operator.");
                 }
                 values.push(result);
             } else {
@@ -65,17 +60,20 @@ public class PostfixMachine {
         System.out.println("Enter postfix expression (end with ;):");
         String expression = input.nextLine().trim();
 
-        // Semak sama ada ungkapan berakhir dengan semicolon.
         if (!expression.endsWith(";")) {
             System.out.println(END_ERROR);
+            input.close();
             return;
         }
 
         expression = expression.substring(0, expression.length() - 1).trim();
         try {
             System.out.println(evaluatePostfix(expression));
-        } catch (ArithmeticException | IllegalArgumentException e) {
+        } catch (ArithmeticException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
             System.out.println("ERROR: " + e.getMessage());
         }
+        input.close();
     }
 }
